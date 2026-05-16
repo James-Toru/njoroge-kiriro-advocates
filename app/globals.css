@@ -1,26 +1,85 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Theme tokens. @theme (non-inline) declares the design tokens AND emits
+  --color-* custom properties on :root, so Tailwind utilities resolve via
+  var(--color-*) at runtime. The light-mode override block below simply
+  rewrites those vars under [data-theme="light"], flipping every utility.
+*/
+@theme {
+  --color-ink: #0B0B0D;
+  --color-ash: #14141A;
+  --color-ash-soft: #1F1F25;
+  --color-ash-line: #2A2A32;
+  --color-bone: #EDE8DF;
+  --color-bone-dim: #A9A39A;
+  --color-jade: #2BA784;
+  --color-jade-light: #4FC9A4;
+  --color-jade-deep: #15735A;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #F4F1E8;
+  --color-ash: #FFFFFF;
+  --color-ash-soft: #EAE6DC;
+  --color-ash-line: #D8D2C4;
+  --color-bone: #0E1411;
+  --color-bone-dim: #5A5E58;
+  --color-jade: #115E48;
+  --color-jade-light: #1B8261;
+  --color-jade-deep: #093E2E;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+::selection {
+  background: var(--color-jade);
+  color: var(--color-ink);
+}
+
+/* Native cursor is hidden only when CustomCursor mounts on a fine-pointer device
+   (it adds .cursor-none to body). Text fields keep the caret. */
+@media (pointer: fine) {
+  body.cursor-none,
+  body.cursor-none * {
+    cursor: none;
+  }
+  body.cursor-none input,
+  body.cursor-none textarea {
+    cursor: text;
+  }
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-jade);
+  outline-offset: 3px;
+}
+
+/* Subtle grain feels heavier on cream than on near-black — dial it back. */
+html[data-theme="light"] .grain-overlay {
+  opacity: 0.04;
+  mix-blend-mode: multiply;
 }

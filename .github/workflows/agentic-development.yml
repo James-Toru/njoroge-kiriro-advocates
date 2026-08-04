@@ -20,6 +20,6 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
-    uses: James-Toru/github-agent-workflow/.github/workflows/reusable-agentic-development.yml@84cb8f0ff9857ecdfb039f7da38b71ddf376cfdf
+    uses: James-Toru/github-agent-workflow/.github/workflows/reusable-agentic-development.yml@be7bd7e1fa6837bbf4290c8d2fafeb192b712f6f
     secrets:
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
